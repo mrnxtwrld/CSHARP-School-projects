@@ -1,0 +1,47 @@
+﻿@model ABCMVC.Models.TableStorage.Order
+@{
+	var customers = ViewData["Customer"] as List<ABCMVC.Models.Customer>;
+	var products = ViewData["Product"] as List<ABCMVC.Models.TableStorage.Product>;
+}
+
+<h1>Order</h1>
+
+@if (customers == null || customers.Count == 0 || products == null || products.Count == 0)
+{
+	<div class="alert alert-warning">
+		No customers or products available. Please add customers and products before creating an order.
+	</div>
+}
+else
+{
+	
+	<form asp-action="Order" method="post">
+		<div class= "form-group">
+		<label asp-for="Customer_Id">Select Customer</label>
+		<select asp-for="Customer_Id" class="form-control"
+		asp-items="@(new SelectList(customers, "Customer_Id", "Customer_Name"))">
+			<option value="">-- Select Customer --</option>
+		</select>
+		<span asp-validation-for="Customer_Id" class="text-danger"></span>
+		</div>
+		<div class="form-group">
+			<label asp-for="Product_Id">Select Product</label>
+			<select asp-for="Product_Id" class="form-control"
+			asp-items="@(new SelectList(products, "Product_Id", "Product_Name"))">
+				<option value="">-- Select Product --</option>
+				</select>
+			<span asp-validation-for="Product_Id" class="text-danger"></span>
+</div>
+		<div class="form-group">
+			<label asp-for="Order_Date"></label>
+			<input asp-for="Order_Date" class="form-control" type="date" />
+			<span asp-validation-for="Order_Date" class="text-danger"></span>
+		</div>
+		<div class="form-group">
+			<label asp-for="TotalAmount"></label>
+			<input asp-for="TotalAmount" class="form-control" type="number" step="0.01" />
+			<span asp-validation-for="TotalAmount" class="text-danger"></span>
+		</div>
+		<button type="submit" class="btn btn-primary">Submit Order</button>
+	</form>
+}

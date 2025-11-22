@@ -1,0 +1,81 @@
+﻿@model IEnumerable<CMCS.Prototype.Models.Claim>
+@{
+    ViewBag.Title = "Claim Queue";
+    var role = ViewBag.Role as string ?? "Reviewer";
+}
+
+<h2>Claim Queue - @role</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Claim Month</th>
+            <th>Hours</th>
+            <th>Hourly Rate</th>
+            <th>Status</th>
+            <th>Lecturer</th>
+            <th>Documents</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var claim in Model)
+            {
+                <tr>
+                    <td>@claim.ClaimMonth</td>
+                    <td>@claim.Hours</td>
+                    <td>@claim.HourlyRate</td>
+                    <td>@claim.Status</td>
+                    <td>@claim.LecturerName</td>
+                    <td>
+                        @if (claim.Documents != null && claim.Documents.Any())
+                        {
+                            <ul>
+                                @foreach (var doc in claim.Documents)
+                                {
+                                    <li>
+                                        @doc.FileName
+                                        (<a asp-action="DownloadDocument" asp-route-claimId="@claim.Id" asp-route-docId="@doc.Id">Download</a>)
+                                    </li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <span>No documents</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@claim.Id" asp-route-role="@role" class="btn btn-info btn-sm">Details</a>
+
+                        <form asp-action="Approve" asp-controller="Claim" method="post" style="display:inline">
+                            <input type="hidden" name="id" value="@claim.Id" />
+                            <input type="hidden" name="role" value="@role" />
+                            <button type="submit" class="btn btn-success btn-sm">Approve</button>
+                        </form>
+
+                        <form asp-action="Reject" asp-controller="Claim" method="post" style="display:inline">
+                            <input type="hidden" name="id" value="@claim.Id" />
+                            <input type="hidden" name="role" value="@role" />
+                            <input type="text" name="comment" placeholder="Comment" class="form-control form-control-sm d-inline-block" style="width:120px" />
+                            <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" class="text-center">No pending claims.</td>
+            </tr>
+        }
+    </tbody>
+</table>

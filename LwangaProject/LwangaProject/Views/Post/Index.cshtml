@@ -1,0 +1,49 @@
+@model IEnumerable<LwangaProject.Models.Post>
+
+@{
+    ViewData["Title"] = "Posts";
+}
+
+<h2>Posts</h2>
+
+<form method="get" asp-controller="Post" asp-action="Index">
+    <div>
+        <input type="text" name="searchTerm" placeholder="Search by caption or username" value="@Request.Query["searchTerm"]" />
+        <select name="userId">
+            <option value="">-- Filter by User --</option>
+            @foreach (var user in ViewBag.Users as List<SelectListItem>)
+            {
+                <option value="@user.Value" selected="@((Request.Query["userId"] == user.Value).ToString().ToLower())">@user.Text</option>
+            }
+        </select>
+        <input type="date" name="startDate" value="@Request.Query["startDate"]" />
+        <input type="date" name="endDate" value="@Request.Query["endDate"]" />
+        <select name="sortOrder">
+            <option value="">-- Sort --</option>
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+        </select>
+        <button type="submit">Apply</button>
+    </div>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Caption</th>
+            <th>User</th>
+            <th>Created At</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var post in Model)
+        {
+            <tr>
+                <td>@post.Content</td>
+                <td>@post.User?.Username</td>
+                <td>@post.CreatedAt?.ToString("yyyy-MM-dd HH:mm")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+

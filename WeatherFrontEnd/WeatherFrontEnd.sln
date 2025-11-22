@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35806.99 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WeatherFrontEnd", "WeatherFrontEnd\WeatherFrontEnd.csproj", "{EB36F16B-87E5-4BEA-8729-FD0AD0016F25}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EB36F16B-87E5-4BEA-8729-FD0AD0016F25}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EB36F16B-87E5-4BEA-8729-FD0AD0016F25}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EB36F16B-87E5-4BEA-8729-FD0AD0016F25}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EB36F16B-87E5-4BEA-8729-FD0AD0016F25}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7845BBE0-0C0C-4652-8D1C-C1E6E82789FE}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35806.99 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Interfaces_PaymentSystem_App", "Interfaces_PaymentSystem_App\Interfaces_PaymentSystem_App.csproj", "{23D4FD9B-B069-4D8A-B6BE-96CEBDC2D967}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{23D4FD9B-B069-4D8A-B6BE-96CEBDC2D967}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{23D4FD9B-B069-4D8A-B6BE-96CEBDC2D967}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{23D4FD9B-B069-4D8A-B6BE-96CEBDC2D967}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{23D4FD9B-B069-4D8A-B6BE-96CEBDC2D967}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C38C2F05-376E-45B1-8FF4-E7B45F0C1176}
+	EndGlobalSection
+EndGlobal

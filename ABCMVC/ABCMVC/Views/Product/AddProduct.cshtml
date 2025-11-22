@@ -1,0 +1,53 @@
+﻿@model ABCMVC.Models.TableStorage.Product
+
+@{
+    ViewData["Title"] = "Add Product";
+}
+
+<h1>Add Product</h1>
+
+<h4>Product</h4>
+<form asp-action="AddProduct" method="post" enctype="multipart/form-data">
+    <div>
+        <label asp-for="Product_Name"></label>
+        <input asp-for="Product_Name" class="form-control" />
+        <span asp-validation-for="Product_Name" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="Price"></label>
+        <input asp-for="Price" type="number"  class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="Description"></label>
+        <input asp-for="Description" class="form-control" />
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="Stock"></label>
+        <input asp-for="Stock" type="number" class="form-control" />
+        <span asp-validation-for="Stock" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Image</label>
+        <input type="file" name="file" class="form-control" />
+    </div>
+
+    <div class="mt-3">
+        <input type="submit" value="Create" class="btn btn-primary" />
+    </div>
+</form>
+
+<div class="mt-3">
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

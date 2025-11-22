@@ -1,0 +1,47 @@
+﻿@model IEnumerable<LwangaProject.Models.User>
+
+@{
+    ViewData["Title"] = "Users";
+}
+
+<h1>Users</h1>
+
+<form asp-action="Index" method="get">
+    <p>
+        Search: <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" />
+        Email Domain:
+        <select name="emailDomain">
+            <option value="">All</option>
+            <option value="@gmail.com">@gmail.com</option>
+            <option value="@yahoo.com">@yahoo.com</option>
+        </select>
+        Sort by:
+        <select name="sortOrder">
+            <option value="username_asc">Username A-Z</option>
+            <option value="username_desc">Username Z-A</option>
+            <option value="email_asc">Email A-Z</option>
+            <option value="email_desc">Email Z-A</option>
+        </select>
+        <input type="submit" value="Filter" class="btn btn-primary" />
+    </p>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Bio</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Username</td>
+                <td>@item.Email</td>
+                <td>@item.Bio</td>
+            </tr>
+        }
+    </tbody>
+</table>

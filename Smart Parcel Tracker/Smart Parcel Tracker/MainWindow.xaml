@@ -1,0 +1,28 @@
+﻿<Window x:Class="Smart_Parcel_Tracker.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Smart_Parcel_Tracker"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid Height="531" VerticalAlignment="Bottom" Margin="-76,0,-155,0">
+        <Label Content="Label" HorizontalAlignment="Left" Margin="55,10,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.5,0.5" Width="70">
+            <Label.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform/>
+                    <SkewTransform/>
+                    <RotateTransform Angle="-1.558"/>
+                    <TranslateTransform/>
+                </TransformGroup>
+            </Label.RenderTransform>
+        </Label>
+        <Label x:Name="Parcel_1__LxWxH_" Content="Parcel 1( LxWxH)&#xD;&#xA;" HorizontalAlignment="Left" Margin="135,111,0,0" VerticalAlignment="Top" Width="137"/>
+        <Button x:Name="CombineParcel" Content="Button" HorizontalAlignment="Left" Margin="135,167,0,0" VerticalAlignment="Top" Height="240" Width="138" Click="CombineParcel_Click"/>
+        <Button x:Name="ProcessDynamic" Content="Button" HorizontalAlignment="Left" Margin="364,167,0,0" VerticalAlignment="Top" Height="240" Width="128" Click="ProcessDynamic_Click"/>
+        <Button x:Name="GenerateSummary" Content="Button" HorizontalAlignment="Left" Margin="593,167,0,0" VerticalAlignment="Top" Height="240" Width="130" Click="GenerateSummary_Click"/>
+        <Label Content="Parcel 2&#xD;&#xA;" HorizontalAlignment="Left" Margin="364,111,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.895,1.965" Width="128"/>
+        <Label Content="Label" HorizontalAlignment="Left" Margin="593,116,0,0" VerticalAlignment="Top" Width="130"/>
+
+    </Grid>
+</Window>

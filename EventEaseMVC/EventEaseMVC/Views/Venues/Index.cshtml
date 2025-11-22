@@ -1,0 +1,42 @@
+﻿@model IEnumerable<EventEaseMVC.Models.Venue>
+
+@{
+    ViewData["Title"] = "Venues";
+}
+
+<h2>Venues</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Venue Name</th>
+            <th>Location</th>
+            <th>Capacity</th>
+            <th>Image</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var venue in Model)
+        {
+            <tr>
+                <td>@venue.VenueName</td>
+                <td>@venue.Location</td>
+                <td>@venue.Capacity</td>
+                <td><img src="@venue.ImageUrl" alt="@venue.VenueName" width="100" /></td>
+                <td>
+                    <a href="@Url.Action("Details", new { id = venue.VenueId })" class="btn btn-info">Details</a>
+                    <a href="@Url.Action("Edit", new { id = venue.VenueId })" class="btn btn-warning">Edit</a>
+                    <a href="@Url.Action("Delete", new { id = venue.VenueId })" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="@Url.Action("Create")" class="btn btn-primary">Create New Venue</a>
+
+
+
+
+

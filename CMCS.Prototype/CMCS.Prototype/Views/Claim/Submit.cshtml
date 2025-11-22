@@ -1,0 +1,129 @@
+﻿@model CMCS.Prototype.Models.Claim
+@{
+    ViewData["Title"] = "Submit Claim (Prototype)";
+    var role = ViewBag.Role as string ?? "Lecturer";
+    var lecturers = ViewBag.Lecturers as IEnumerable<CMCS.Prototype.Models.Lecturer> ?? Enumerable.Empty<CMCS.Prototype.Models.Lecturer>();
+}
+
+<h2>Submit Monthly Claim</h2>
+
+@if (role != "Lecturer")
+{
+    <div class="alert alert-secondary">Only Lecturers use this page. Switch role to Lecturer.</div>
+}
+else
+{
+    <form method="post" enctype="multipart/form-data" asp-action="Submit">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+        <div class="mb-3">
+            <label class="form-label">Lecturer</label>
+            <select name="LecturerId" id="lecturerId" class="form-select">
+                <option value="">-- Choose lecturer  --</option>
+                @foreach (var l in ViewBag.Lecturers as List<CMCS.Prototype.Models.Lecturer>)
+                {
+                    <option value="@l.Id" data-rate="@l.HourlyRate">@l.FullName (@l.HourlyRate.ToString("N2"))</option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Claim Month</label>
+            <input name="ClaimMonth" class="form-control" type="month" value="@Model.ClaimMonth" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Hours</label>
+            <input name="Hours" id="hours" class="form-control" type="number" min="0" step="0.01" value="@Model.Hours" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Hourly Rate (ZAR)</label>
+            <input name="HourlyRate" id="rate" class="form-control" type="number" min="0" step="0.01" value="@Model.HourlyRate" required />
+            <div class="form-text">If you selected a lecturer, the rate will auto-populate from their record.</div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Lecturer Notes</label>
+            <textarea name="LecturerNotes" class="form-control">@Model.LecturerNotes</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Supporting Documents</label>
+            <input name="files" id="files" type="file" class="form-control" multiple />
+            <div class="form-text">Accepted: .pdf .docx .xlsx .doc .jpg. Max file size 10MB each.</div>
+            <ul id="fileList" class="mt-2"></ul>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Total (computed)</label>
+            <input id="total" class="form-control" readonly value="@Model.Total.ToString("N2")" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit Claim</button>
+    </form>
+
+    <script>
+        (function () {
+            const hours = document.getElementById('hours');
+            const rate = document.getElementById('rate');
+            const total = document.getElementById('total');
+
+            function updateTotal() {
+                const h = parseFloat(hours.value || 0);
+                const r = parseFloat(rate.value || 0);
+                if (isNaN(h) || isNaN(r)) {
+                    total.value = "0.00";
+                    return;
+                }
+                total.value = (h * r).toFixed(2);
+            }
+            hours.addEventListener('input', updateTotal);
+            rate.addEventListener('input', updateTotal);
+            updateTotal();
+
+            const filesInput = document.getElementById('files');
+            const fileList = document.getElementById('fileList');
+            const allowed = ['.pdf', '.docx', '.xlsx', '.doc', '.jpg', '.jpeg'];
+            const maxBytes = 10 * 1024 * 1024;
+
+            filesInput.addEventListener('change', () => {
+                fileList.innerHTML = '';
+                for (let i = 0; i < filesInput.files.length; i++) {
+                    const f = filesInput.files[i];
+                    const ext = (f.name.substring(f.name.lastIndexOf('.')) || '').toLowerCase();
+                    const li = document.createElement('li');
+
+                    if (!allowed.includes(ext)) {
+                        li.innerHTML = '<span class="text-danger">Invalid type: ' + f.name + '</span>';
+                    } else if (f.size > maxBytes) {
+                        li.innerHTML = '<span class="text-danger">Too large: ' + f.name + '</span>';
+                    } else {
+                        li.textContent = f.name + ' (' + Math.round(f.size / 1024) + ' KB)';
+                    }
+
+                    fileList.appendChild(li);
+                }
+            });
+
+            // lecturer select auto-fill rate
+               (function() {
+        const lecturerSelect = document.getElementById('lecturerId');
+        const rateInput = document.getElementById('rate');
+
+        if (lecturerSelect) {
+            lecturerSelect.addEventListener('change', function() {
+                const opt = lecturerSelect.selectedOptions[0];
+                if (!opt) return;
+                const r = opt.dataset.rate;
+                if (r) {
+                    rateInput.value = parseFloat(r).toFixed(2);
+                    // trigger total update if you have that function
+                    const evt = new Event('input');
+                    rateInput.dispatchEvent(evt);
+                }
+            });
+        })();
+    </script>
+}

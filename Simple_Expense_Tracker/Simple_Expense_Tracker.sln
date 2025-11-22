@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35806.99 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Simple_Expense_Tracker", "Simple_Expense_Tracker\Simple_Expense_Tracker.csproj", "{71E55097-1FEE-48C3-A61E-4B00566CF70B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{71E55097-1FEE-48C3-A61E-4B00566CF70B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{71E55097-1FEE-48C3-A61E-4B00566CF70B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{71E55097-1FEE-48C3-A61E-4B00566CF70B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{71E55097-1FEE-48C3-A61E-4B00566CF70B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {75036FC4-848C-47E2-8203-A4CFCA228F05}
+	EndGlobalSection
+EndGlobal

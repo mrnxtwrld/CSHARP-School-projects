@@ -1,0 +1,67 @@
+﻿@model EventEase2.Models.ViewModels.SearchViewModel
+@{
+    ViewData["Title"] = "Advanced Event Search";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form method="get" asp-action="Index" asp-controller="Search">
+    <div class="form-group">
+        <label>Event Type</label>
+        <select asp-for="EventTypeId" asp-items="Model.EventTypes" class="form-control">
+            <option value="">-- All Types --</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Start Date</label>
+        <input asp-for="StartDate" class="form-control" type="date" />
+    </div>
+
+    <div class="form-group">
+        <label>End Date</label>
+        <input asp-for="EndDate" class="form-control" type="date" />
+    </div>
+
+    <div class="form-check">
+        <input asp-for="OnlyAvailableVenues" class="form-check-input" type="checkbox" />
+        <label class="form-check-label">Only Available Venues</label>
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+<hr />
+
+<h3>Results</h3>
+@if (Model.Results?.Any() ?? false)
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Event</th>
+                <th>Date</th>
+                <th>Venue</th>
+                <th>Availability</th>
+                <th>Event Type</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var evt in Model.Results)
+            {
+                <tr>
+                    <td>@evt.EventName</td>
+                    <td>@evt.EventDate.ToShortDateString()</td>
+                    <td>@evt.Venue?.VenueName</td>
+                    <td>@(evt.Venue?.IsAvailable == true ? "Available" : "Unavailable")</td>
+                    <td>@evt.EventType?.TypeName</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No events match your search criteria.</p>
+}

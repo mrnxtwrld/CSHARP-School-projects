@@ -1,0 +1,42 @@
+﻿@model List<ABCMVC.Models.Contract>
+
+<h1>Contracts</h1>
+
+<!-- Display any messages -->
+@if (TempData["Message"] != null)
+{
+	<div class="alert alert-info">
+		@TempData["Message"]
+	</div>
+}
+
+<!-- Upload form-->
+<form asp-action="UploadFile" asp-controller="Contract" method="post" enctype="multipart/form-data">
+	<div class="form-group">
+		<label for="file">Upload Contract File (PDF, DOCX):</label>
+		<input type="file" name="file" class="form-control" />
+		<button type="submit" class="btn btn-primary mt-2">Upload</button>
+	</div>
+</form>
+<!-- Display upload files -->
+@if (Model != null && Model.Count > 0)
+{
+	<ul>
+		@foreach (var contract in Model)
+		{
+			<li>
+				@contract.Name -
+				Size: @contract.DisplaySize -
+				Last Modified: @contract.LastModified?.ToString("g")
+				- <a asp-action="DownloadFile" asp-route-fileName="@contract.Name">Download</a>
+			</li>
+
+		}
+	</ul>
+}
+else
+{
+	<p>No contracts uploaded yet.</p>
+}
+
+    

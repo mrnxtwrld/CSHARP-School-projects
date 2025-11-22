@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "LINQ_Demo_App": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}

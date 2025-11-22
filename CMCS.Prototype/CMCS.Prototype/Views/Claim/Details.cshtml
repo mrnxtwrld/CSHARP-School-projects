@@ -1,0 +1,96 @@
+﻿@model CMCS.Prototype.Models.Claim
+@{
+    ViewData["Title"] = "Claim Details";
+    var role = ViewBag.Role as string ?? "Lecturer";
+    var statusSteps = new[] { "Draft", "Submitted", "CoordinatorReview", "ManagerReview", "Approved", "Rejected" };
+    var currentStepIndex = Array.IndexOf(statusSteps, Model.Status);
+}
+
+<h2>Claim Details</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <dl class="row">
+            <dt class="col-sm-4">Lecturer</dt>
+            <dd class="col-sm-8">@Model.LecturerName</dd>
+            <dt class="col-sm-4">Claim Month</dt>
+            <dd class="col-sm-8">@Model.ClaimMonth</dd>
+            <dt class="col-sm-4">Hours</dt>
+            <dd class="col-sm-8">@Model.Hours</dd>
+            <dt class="col-sm-4">Hourly Rate</dt>
+            <dd class="col-sm-8">@Model.HourlyRate</dd>
+            <dt class="col-sm-4">Total</dt>
+            <dd class="col-sm-8">@Model.Total.ToString("N2")</dd>
+            <dt class="col-sm-4">Status</dt>
+            <dd class="col-sm-8">@Model.Status</dd>
+        </dl>
+
+        <h5>Supporting Documents</h5>
+        @if (Model.Documents != null && Model.Documents.Any())
+        {
+            <ul>
+                @foreach (var d in Model.Documents)
+                {
+                    <li>
+                        <a asp-action="DownloadDocument" asp-route-claimId="@Model.Id" asp-route-docId="@d.Id">@d.FileName</a>
+                        <small class="text-muted ms-2">(@(d.Size / 1024) KB)</small>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p><em>No documents uploaded.</em></p>
+        }
+
+        @if (Model.SystemFlags != null && Model.SystemFlags.Any())
+        {
+            <div class="alert alert-warning mt-3">
+                <strong>System Flags:</strong>
+                <ul>
+                    @foreach (var f in Model.SystemFlags)
+                    {
+                        <li>@f</li>
+                    }
+                </ul>
+            </div>
+        }
+    </div>
+
+    <div class="col-md-6">
+        <h5>Audit Trail</h5>
+        <ul>
+            @if (Model.AuditTrail != null && Model.AuditTrail.Any())
+            {
+                @foreach (var a in Model.AuditTrail)
+                {
+                    <li>@a</li>
+                }
+            }
+            else
+            {
+                <li><em>No audit entries.</em></li>
+            }
+        </ul>
+
+        <p>
+            <a class="btn btn-secondary" href="/Claim/List?role=@ViewBag.Role">Back to claims</a>
+        </p>
+    </div>
+
+    <div class="status-progress">
+        @for (int i = 0; i < statusSteps.Length; i++)
+        {
+            var step = statusSteps[i];
+            var css = "";
+            if (Model.Status == step) css = "status-step active";
+            else if (i < currentStepIndex) css = "status-step completed";
+            else css = "status-step";
+            <div class="@css">
+                <div class="status-icon">@step.Substring(0, 1)</div>
+                <div>@step</div>
+            </div>
+        }
+    </div>
+
+</div>

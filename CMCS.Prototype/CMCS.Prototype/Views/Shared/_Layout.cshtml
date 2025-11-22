@@ -1,0 +1,50 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@ViewData["Title"] - CMCS Prototype</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/site-enhanced.css" />
+
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/">CMCS Prototype</a>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="/Claim/List">My Claims</a></li>
+          <li class="nav-item"><a class="nav-link" href="/Claim/Submit">Submit Claim</a></li>
+          <li class="nav-item"><a class="nav-link" href="/Claim/CoordinatorList">Coordinator Queue</a></li>
+          <li class="nav-item"><a class="nav-link" href="/Claim/ManagerList">Manager Queue</a></li>
+					<li class="nav-item"><a class="nav-link" href="/Claim/ExportCsv">HR</a></li>
+        </ul>
+      </div>
+
+      <form class="d-flex" method="get" action="">
+        <select name="role" class="form-select me-2" onchange="this.form.submit()">
+          <option value="Lecturer" selected="@(ViewBag.Role == "Lecturer" ? "selected" : null)">Lecturer</option>
+          <option value="ProjectCoordinator" selected="@(ViewBag.Role == "ProjectCoordinator" ? "selected" : null)">Project Coordinator</option>
+          <option value="AcademicManager" selected="@(ViewBag.Role == "AcademicManager" ? "selected" : null)">Academic Manager</option>
+          <option value="HR" selected="@(ViewBag.Role == "HR" ? "selected" : null)">HR</option>
+        </select>
+        <noscript><button class="btn btn-outline-secondary">Set role</button></noscript>
+      </form>
+
+      <div class="d-flex ms-3">
+        <span class="navbar-text">Role: @(ViewBag.Role ?? "Lecturer") (Prototype)</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    @RenderBody()
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="~/js/site.js"></script>
+  @RenderSection("Scripts", required: false)
+</body>
+</html>

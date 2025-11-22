@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35806.99 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CyberAwarenessBotGUI", "CyberAwarenessBotGUI\CyberAwarenessBotGUI.csproj", "{89FC8033-AE46-413F-98B2-D2440571663A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CyberAwarenessBot", "..\CyberAwarenessBot\CyberAwarenessBot\CyberAwarenessBot.csproj", "{2951F5AF-8A42-7C53-72DB-DDDF4F0F9EAC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{89FC8033-AE46-413F-98B2-D2440571663A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{89FC8033-AE46-413F-98B2-D2440571663A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{89FC8033-AE46-413F-98B2-D2440571663A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{89FC8033-AE46-413F-98B2-D2440571663A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2951F5AF-8A42-7C53-72DB-DDDF4F0F9EAC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2951F5AF-8A42-7C53-72DB-DDDF4F0F9EAC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2951F5AF-8A42-7C53-72DB-DDDF4F0F9EAC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2951F5AF-8A42-7C53-72DB-DDDF4F0F9EAC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {BE5901FC-F25D-436C-AF8B-593AE988C494}
+	EndGlobalSection
+EndGlobal

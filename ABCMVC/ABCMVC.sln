@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35806.99
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABCMVC", "ABCMVC\ABCMVC.csproj", "{E03498EC-34A7-4931-A2A3-1188D9F83FEA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QueueFunction", "QueueFunction\QueueFunction.csproj", "{1325CECF-C943-46AE-8025-111EB13B2282}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestQueue", "TestQueue\TestQueue.csproj", "{C1F4645C-2AF4-4008-A0DE-C4ACEDFFFA0B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E03498EC-34A7-4931-A2A3-1188D9F83FEA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E03498EC-34A7-4931-A2A3-1188D9F83FEA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E03498EC-34A7-4931-A2A3-1188D9F83FEA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E03498EC-34A7-4931-A2A3-1188D9F83FEA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1325CECF-C943-46AE-8025-111EB13B2282}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1325CECF-C943-46AE-8025-111EB13B2282}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1325CECF-C943-46AE-8025-111EB13B2282}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1325CECF-C943-46AE-8025-111EB13B2282}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C1F4645C-2AF4-4008-A0DE-C4ACEDFFFA0B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C1F4645C-2AF4-4008-A0DE-C4ACEDFFFA0B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C1F4645C-2AF4-4008-A0DE-C4ACEDFFFA0B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C1F4645C-2AF4-4008-A0DE-C4ACEDFFFA0B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5782D53E-4CE8-48D6-BA49-526FDD992F68}
+	EndGlobalSection
+EndGlobal
